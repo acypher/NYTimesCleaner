@@ -25,7 +25,7 @@ Or the individual steps: `build-safari-mac.sh` / `build-safari-ios.sh` (archive 
 
 1. Open **`safari/NewsMinusSafari.xcodeproj`** in Xcode (macOS **14+** for the extension Swift API used in `SafariWebExtensionHandler`).
 2. Select the **NewsMinusHost** scheme, then **Product → Build**.
-3. Run **NewsMinusHost.app** once if needed, then enable the extension: **Safari → Settings → Extensions** → turn on **NewsMinus** and allow access for **nytimes.com** (and subdomains if Safari prompts).
+3. Run **NewsMinusHost.app** once if needed, then enable the extension: **Safari → Settings → Extensions** → turn on **NewsMinus** and allow access for **nytimes.com**, **washingtonpost.com**, **theguardian.com** and **theepochtimes.com** (and subdomains if Safari prompts).
 
 If the Xcode project file is missing or you changed target structure, regenerate it:
 

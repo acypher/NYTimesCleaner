@@ -11,7 +11,7 @@ NewsMinus
 News without video autoplay and self-ads
 
 **Detailed Description**
-Even though I pay for NYTimes, they keep popping up Ads for their Family Plan, etc. Also, I dislike distracting videos that automatically play. This extension stops both on NYTimes, as well as The Washington Post, The Guardian, Ground News and The Epoch Times.
+Even though I pay for NYTimes, they keep popping up Ads for their Family Plan, etc. Also, I dislike distracting videos that automatically play. This extension stops both on NYTimes, as well as The Washington Post, The Guardian and The Epoch Times.
 
 (Source of truth for this text: `scripts/store-listing.txt`.)
 
@@ -61,7 +61,7 @@ The extension stores only its own two settings locally. It makes no network requ
 ## Privacy Policy
 
 **Privacy Policy URL**
-Source: `docs/privacy.md` (hosted URL not recorded here). Note: that file still says the extension runs only on nytimes.com; it predates the Guardian, Epoch Times and Washington Post support.
+Source: `docs/privacy.md` (hosted URL not recorded here). Lists all four supported sites as of 3.0.8.
 
 ## Distribution
 
@@ -80,6 +80,7 @@ https://github.com/acypher/NYTimesCleaner/issues
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 3.0.9 | 2026-12-15 | Documentation only: setup steps and store text list all four supported sites (NYTimes, Washington Post, Guardian, Epoch Times); removed Ground News, which is not supported. No behavior change. | Draft |
 | 3.0.8 | 2026-12-15 | Added The Washington Post: stops the homepage lead video from autoplaying; hides The Post's subscribe boxes, newsletter sign-up cards and brand-promo modules (controlled by the existing NoTimesAds setting). New host permission for washingtonpost.com. | Draft |
 | 3.0.7 | (earlier) | Previous release. | (status not recorded) |
 
