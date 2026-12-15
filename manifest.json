@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "NewsMinus",
-  "version": "3.0.7",
+  "version": "3.0.8",
   "description": "News without video autoplay and self-ads",
   "browser_specific_settings": {
     "gecko": {
@@ -30,7 +30,9 @@
     "https://theguardian.com/*",
     "https://*.theguardian.com/*",
     "https://theepochtimes.com/*",
-    "https://*.theepochtimes.com/*"
+    "https://*.theepochtimes.com/*",
+    "https://washingtonpost.com/*",
+    "https://*.washingtonpost.com/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -147,6 +149,47 @@
       ],
       "js": [
         "sites/epochtimes-videos.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://washingtonpost.com/*",
+        "https://*.washingtonpost.com/*"
+      ],
+      "js": [
+        "sites/prefs.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://washingtonpost.com/*",
+        "https://*.washingtonpost.com/*"
+      ],
+      "js": [
+        "sites/washingtonpost-videos-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://washingtonpost.com/*",
+        "https://*.washingtonpost.com/*"
+      ],
+      "js": [
+        "sites/washingtonpost-videos.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://washingtonpost.com/*",
+        "https://*.washingtonpost.com/*"
+      ],
+      "js": [
+        "sites/washingtonpost-ads.js"
       ],
       "run_at": "document_start"
     }

@@ -19,7 +19,11 @@
     h === 'www.theepochtimes.com' ||
     h === 'theepochtimes.com' ||
     (typeof h === 'string' && h.endsWith('.theepochtimes.com'));
-  if ((!onNyt && !onGuardian && !onEpoch) || !ext?.storage?.local) return;
+  const onWapo =
+    h === 'www.washingtonpost.com' ||
+    h === 'washingtonpost.com' ||
+    (typeof h === 'string' && h.endsWith('.washingtonpost.com'));
+  if ((!onNyt && !onGuardian && !onEpoch && !onWapo) || !ext?.storage?.local) return;
 
   const SETTINGS = {
     nytCleanerAutoplayBlock: 'nytCleanerAutoplayBlock',
@@ -40,7 +44,7 @@
         SETTINGS.nytCleanerAutoplayBlock,
         values.nytCleanerAutoplayBlock !== false ? '1' : '0'
       );
-      if (onNyt) {
+      if (onNyt || onWapo) {
         sessionStorage.setItem(
           SETTINGS.nytCleanerNoTimesAds,
           values.nytCleanerNoTimesAds !== false ? '1' : '0'
@@ -52,7 +56,7 @@
 
   mirror({
     nytCleanerAutoplayBlock: true,
-    nytCleanerNoTimesAds: onNyt
+    nytCleanerNoTimesAds: onNyt || onWapo
   });
 
   try {
