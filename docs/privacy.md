@@ -1,20 +1,27 @@
 # Privacy policy - NewsMinus
 
-**Last updated:** April 2026
+**Last updated:** December 2026
 
 ## What this extension does
 
-NewsMinus runs only on **nytimes.com** and **\*.nytimes.com** pages. It changes how videos, carousels, and onsite subscription messages behave in your browser. It operates **entirely on your device** on those sites.
+NewsMinus runs only on these sites (including their subdomains):
+
+- **nytimes.com** (The New York Times)
+- **washingtonpost.com** (The Washington Post)
+- **theguardian.com** (The Guardian)
+- **theepochtimes.com** (The Epoch Times)
+
+It changes how videos, carousels, and the sites' own subscription and newsletter promos behave in your browser. It operates **entirely on your device** on those sites.
 
 ## Data we collect
 
 **We do not collect, store, or transmit personal data** for this extension. There is no analytics, no accounts, and no remote servers operated by the extension author for browsing activity.
 
-The extension uses **host permissions** only so its scripts can run on NYTimes pages, as described in the store listing.
+The extension uses **host permissions** only so its scripts can run on the pages of the sites listed above, as described in the store listing.
 
 ## Third parties
 
-The **New York Times** website may use its own cookies, analytics, and players under **their** policies. This extension does not change how NYTimes handles your data; it only adjusts playback-related behavior in your browser.
+These news websites may use their own cookies, analytics, and players under **their** policies. This extension does not change how those sites handle your data; it only adjusts playback-related behavior in your browser.
 
 ## Open source
 
