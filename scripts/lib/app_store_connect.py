@@ -104,7 +104,9 @@ class AppStoreConnectClient:
     def app_id(self, bundle_id: str | None = None) -> str:
         bundle = bundle_id or os.environ.get("MACOS_BUNDLE_ID", DEFAULT_BUNDLE_ID).strip()
         payload = self.get(f"/v1/apps?filter[bundleId]={parse.quote(bundle)}")
-        rows = payload.get("data") or []
+        # The filter can also return apps whose bundle id merely starts with this one
+        # (e.g. the .ios app), so require an exact match.
+        rows = [r for r in payload.get("data") or [] if (r.get("attributes") or {}).get("bundleId") == bundle]
         if not rows:
             raise AppStoreConnectError(f"no App Store Connect app for bundle id {bundle}")
         return rows[0]["id"]
