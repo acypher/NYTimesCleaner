@@ -56,12 +56,24 @@ xcodebuild \
 
 echo "Exporting App Store package..."
 rm -rf "$EXPORT_DIR"
+# Authenticate with the App Store Connect API key when available, so export
+# (and its cloud-managed "Mac Installer Distribution" signing) works without an
+# Apple ID signed in to Xcode.
+AUTH_ARGS=()
+if [[ -n "${APP_STORE_CONNECT_API_KEY_PATH:-}" && -n "${APP_STORE_CONNECT_API_KEY_ID:-}" && -n "${APP_STORE_CONNECT_ISSUER_ID:-}" ]]; then
+  AUTH_ARGS=(
+    -authenticationKeyPath "$APP_STORE_CONNECT_API_KEY_PATH"
+    -authenticationKeyID "$APP_STORE_CONNECT_API_KEY_ID"
+    -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID"
+  )
+fi
 xcodebuild \
   -exportArchive \
   -archivePath "$ARCHIVE_PATH" \
   -exportPath "$EXPORT_DIR" \
   -exportOptionsPlist "$EXPORT_PLIST" \
-  -allowProvisioningUpdates
+  -allowProvisioningUpdates \
+  ${AUTH_ARGS[@]+"${AUTH_ARGS[@]}"}
 
 pkg="$(find "$EXPORT_DIR" -maxdepth 1 -name '*.pkg' | head -1)"
 if [[ -z "$pkg" ]]; then
