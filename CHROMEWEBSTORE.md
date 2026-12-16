@@ -80,6 +80,7 @@ https://github.com/acypher/NYTimesCleaner/issues
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 3.0.10 | 2026-12-16 | Repository only: added App Store screenshots (images/appstore/). No behavior change. | Draft |
 | 3.0.9 | 2026-12-15 | Documentation only: setup steps and store text list all four supported sites (NYTimes, Washington Post, Guardian, Epoch Times); removed Ground News, which is not supported. No behavior change. | Draft |
 | 3.0.8 | 2026-12-15 | Added The Washington Post: stops the homepage lead video from autoplaying; hides The Post's subscribe boxes, newsletter sign-up cards and brand-promo modules (controlled by the existing NoTimesAds setting). New host permission for washingtonpost.com. | Draft |
 | 3.0.7 | (earlier) | Previous release. | (status not recorded) |
