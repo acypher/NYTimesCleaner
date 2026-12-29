@@ -885,6 +885,47 @@
     }
   }
 
+  // NYT interactive graphics (e.g. /interactive/ Well "Good Form" pages) put a
+  // <video class="g-videoplayer"> in div.g-videoplayer_wrapper next to NYT's own
+  // button.g-videoplayer_play-fallback overlay. A click on that button or the
+  // wrapper never reaches the video, figure or link, so treat it as a gesture
+  // for the wrapper's single video.
+  function genericVideoWrapperFromEvent(e) {
+    for (const node of e.composedPath()) {
+      if (!(node instanceof Element) || !node.closest) continue;
+      const wrap = node.closest('.g-videoplayer_wrapper');
+      if (!wrap) continue;
+      const vids = wrap.querySelectorAll('video');
+      if (vids.length === 1 && isGenericArticleVideoElement(vids[0])) return vids[0];
+    }
+    return null;
+  }
+
+  function grantGenericVideoWrapperGestures(e) {
+    if (!e.isTrusted) return;
+    const vid = genericVideoWrapperFromEvent(e);
+    if (!vid) return;
+    vid.dataset.nunusGenericPlayAllowed = '1';
+    wireGenericArticleVideoPause(vid);
+  }
+
+  // The fallback button only flips NYT's own "active" state, which may already
+  // be set after a blocked autoplay, so NYT may never call play(). Start the
+  // paused video ourselves. Clicks on the <video> are left to native controls,
+  // which already toggle play/pause.
+  function playGenericVideoFromWrapperClick(e) {
+    if (!e.isTrusted) return;
+    const vid = genericVideoWrapperFromEvent(e);
+    if (!vid || !vid.paused) return;
+    const t = e.target;
+    if (t === vid || (t instanceof Node && vid.contains(t))) return;
+    vid.dataset.nunusGenericPlayAllowed = '1';
+    try {
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => {});
+    } catch (_) {}
+  }
+
   function grantVideoGestures(e) {
     grantBetamaxGestures(e);
     grantCinemagraphGestures(e);
@@ -892,7 +933,10 @@
     grantGalleryCarouselGestures(e);
     grantTplLbStoryPromoGestures(e);
     grantGenericArticleVideoGestures(e);
+    grantGenericVideoWrapperGestures(e);
   }
+
+  document.addEventListener('click', playGenericVideoFromWrapperClick, true);
 
   document.addEventListener('pointerdown', grantVideoGestures, true);
   document.addEventListener('keydown', grantVideoGestures, true);
